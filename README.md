@@ -4,6 +4,21 @@ This repository records my preparation toward becoming a System Development Engi
 
 The current state of the repository is intentionally small. It captures an early learning session where basic Python data structures were connected to real backend engineering ideas such as stable identifiers, cache keys, request payloads, mutation safety, and service design. The goal is to grow this from simple examples into a visible engineering portfolio with tested code, documentation, backend services, and AWS deployment evidence.
 
+## Latest Update - June 9, 2026
+
+The repository has been reorganized from a root-level learning script and preparation log into a clearer Python project layout.
+
+Latest changes:
+
+- Moved the original Python learning script to `examples/AWS_Backend.py`.
+- Moved the preparation log to `docs/AWS_Backend_Engineering_Preparation_Log.docx`.
+- Added an importable package under `src/aws_backend_prep`.
+- Added unit tests under `tests`.
+- Added `pyproject.toml` for package discovery and pytest configuration.
+- Added `.gitignore` for local editor history, Python caches, virtual environments, build output, and coverage files.
+- Organized AWS SysDE interview PDF revisions into `docs/aws-sysde-interview-prep/current/` and `docs/aws-sysde-interview-prep/archive/`.
+- Added documentation indexes under `docs/`.
+
 ## Candidate Profile
 
 I am a recent 2:1 EECS bachelor degree holder from Maynooth University, preparing for AWS-style backend engineering roles.
@@ -23,14 +38,20 @@ This repository is intended to become a public record of consistent preparation,
 
 ## Current Repository Contents
 
-At the moment, the repository contains two main artifacts:
+The repository is now organized into source, tests, examples, and written notes:
 
-| File | Purpose |
+| Path | Purpose |
 | --- | --- |
-| `AWS_Backend.py` | Python practice script covering lists, tuples, dictionaries, nested request data, tuple-based cache keys, and payload sanitization. |
-| `AWS_Backend_Engineering_Preparation_Log.docx` | Written preparation log explaining the learning session, backend relevance, code review notes, future improvements, and interview talking points. |
+| `src/aws_backend_prep/cache.py` | Importable cache module with functions for booking cache keys, payload sanitization, cache writes, and cache lookup. |
+| `tests/test_cache.py` | Unit tests covering stable cache keys, mutation-safe sanitization, cache writes, and cache reads. |
+| `examples/AWS_Backend.py` | Original learning script covering lists, tuples, dictionaries, nested request data, tuple-based cache keys, and payload sanitization. |
+| `docs/AWS_Backend_Engineering_Preparation_Log.docx` | Written preparation log explaining the learning session, backend relevance, code review notes, future improvements, and interview talking points. |
+| `docs/README.md` | Index for written preparation artifacts and study document folders. |
+| `docs/aws-sysde-interview-prep/current/` | Latest active AWS SysDE interview preparation PDF revisions. |
+| `docs/aws-sysde-interview-prep/archive/` | Earlier PDF revisions retained for reference. |
+| `pyproject.toml` | Python project metadata, package discovery, and pytest configuration. |
 
-This README adds the repository-level context needed to explain why these files exist and where the work is going next.
+The root is kept for repository-level files such as this README and source-control configuration.
 
 ## Current Learning Session
 
@@ -79,19 +100,22 @@ These are small examples, but they point toward the habits needed in production 
 
 ## Current Technical State
 
-The repository is at an early learning-artifact stage.
+The repository has moved from a single learning script into a small tested Python module.
 
 Currently present:
 
-- A Python script with explanatory comments
-- A preparation log documenting what was learned
+- A Python package under `src/aws_backend_prep`
+- Cache key, sanitization, write, and lookup functions
+- Unit tests under `tests`
+- An original example script under `examples`
+- A preparation log under `docs`
+- Organized study PDF revisions under `docs/aws-sysde-interview-prep`
+- Python project metadata in `pyproject.toml`
 - A README explaining purpose, goals, and roadmap
-- Local Git history starting from this initial preparation state
+- Local editor history ignored by `.gitignore`
 
 Not yet present:
 
-- Automated tests
-- Package structure
 - Type checking
 - Linting
 - FastAPI service code
@@ -101,36 +125,66 @@ Not yet present:
 - AWS deployment
 - CI/CD pipeline
 
-The next milestone is to convert the current script into a cleaner, testable Python module.
+The next milestone is to harden the current module with stricter validation, type checking, linting, and a small API surface.
+
+## Study Document Revisions
+
+The newest active interview preparation PDFs are kept in:
+
+```text
+docs/aws-sysde-interview-prep/current/
+```
+
+Current active revisions:
+
+- `AWS_SysDE_Complete_Interview_Prep_6.pdf`
+- `AWS_SysDE_Linux_Networking_Revision_1.pdf`
+
+Earlier revisions are retained in:
+
+```text
+docs/aws-sysde-interview-prep/archive/
+```
 
 ## Immediate Improvement Plan
 
-The next development session should turn the existing learning script into production-shaped code.
+The next development session should harden the small module into a more production-shaped backend component.
 
 Planned steps:
 
-1. Create a proper Python package layout.
-2. Move cache key creation into named functions.
-3. Move payload sanitization into named functions.
-4. Use `copy.deepcopy()` or explicit payload construction to avoid accidental nested mutation.
-5. Add type hints for request objects and cache keys.
-6. Add unit tests with `pytest`.
-7. Document the behavior in code comments and README examples.
+1. Add stricter request validation for missing or malformed fields.
+2. Add type checking with `mypy` or `pyright`.
+3. Add linting and formatting with `ruff`.
+4. Expand tests to cover error cases.
+5. Add a small FastAPI endpoint that uses the cache helper functions.
+6. Document API behavior and expected request/response shapes.
 
-A likely next structure:
+Current structure:
 
 ```text
 AWS_SDE_Prep/
   README.md
-  AWS_Backend.py
-  AWS_Backend_Engineering_Preparation_Log.docx
+  .gitignore
+  pyproject.toml
+  docs/
+    README.md
+    AWS_Backend_Engineering_Preparation_Log.docx
+    aws-sysde-interview-prep/
+      README.md
+      current/
+        AWS_SysDE_Complete_Interview_Prep_6.pdf
+        AWS_SysDE_Linux_Networking_Revision_1.pdf
+      archive/
+        previous PDF revisions
+  examples/
+    AWS_Backend.py
   src/
     aws_backend_prep/
       __init__.py
       cache.py
   tests/
+    conftest.py
     test_cache.py
-  requirements.txt
 ```
 
 ## Twelve-Week Preparation Direction
@@ -230,12 +284,30 @@ Example interview talking point:
 From the repository root:
 
 ```powershell
-python .\AWS_Backend.py
+python .\examples\AWS_Backend.py
 ```
 
-The current script prints example data structures and a flight cache dictionary.
+The original script prints example data structures and a flight cache dictionary.
 
-This script is educational and will be refactored into a module with tests in a future session.
+To run the importable cache module example:
+
+```powershell
+$env:PYTHONPATH = "src"
+python -m aws_backend_prep.cache
+```
+
+To run the tests:
+
+```powershell
+python -m pytest
+```
+
+For an editable local install with test tooling:
+
+```powershell
+python -m pip install -e ".[dev]"
+python -m pytest
+```
 
 ## Long-Term Goal
 
